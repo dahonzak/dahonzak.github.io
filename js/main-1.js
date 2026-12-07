@@ -3,6 +3,7 @@ let svg = document.querySelector('#svg-container');
 let ripple = document.querySelector('#ripple');
 let particles = [];
 let counter = 0;
+let colorOrder = [0, 1, 2].sort(() => Math.random() - 0.5);
 class Particle {
   constructor(x, y, size, speed, color) {
     this.x = x;
@@ -23,14 +24,18 @@ class Particle {
     circle.setAttribute('fill', this.color);
     svg.appendChild(circle);
   }
-} 
+};
 const loop = () => {
   if (Math.random() > 0.8) {
     let x = Math.random() * svg.clientWidth;
     let y = Math.random() * svg.clientHeight;
     let size = Math.random() * 10 + 5;
     let speed = Math.random() * 2 + 1;
-    let color = `rgba(0, 128, ${Math.round(Math.random() * 255)}, ${Math.random()})`;
+    let colors = [0, 128, Math.round(Math.random() * 255)];
+
+    colors = colorOrder.map(i => colors[i]);
+    
+    let color = `rgba(${colors[0]}, ${colors[1]}, ${colors[2]}, ${Math.random()})`;
     let particle = new Particle(x, y, size, speed, color);
     particles.push(particle);
   }
@@ -43,7 +48,7 @@ const loop = () => {
     }
   }
   counter++
-  if (counter < 1000) {
+  if (counter < 500) {
     requestAnimationFrame(loop);
   }
 };
